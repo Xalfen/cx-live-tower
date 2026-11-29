@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "CX Live Tower",
+  "version": "1.2.0",
+  "description": "Live timing top 20 des Coupes du monde UCI de cyclo-cross, en overlay façon tour F1 sur HBO Max ou tout autre site de streaming.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://prod.chronorace.be/*",
+    "https://*.hbomax.com/*",
+    "https://*.max.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CX Live Tower",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.hbomax.com/*",
+        "https://*.max.com/*"
+      ],
+      "js": [
+        "defaults.js",
+        "tower.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Afficher / masquer la tour"
+    },
+    "toggle-gap": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Basculer écart au leader / intervalle"
+    },
+    "delay-up": {
+      "suggested_key": {
+        "default": "Alt+Shift+Up"
+      },
+      "description": "Délai +5 s (synchro flux)"
+    },
+    "delay-down": {
+      "suggested_key": {
+        "default": "Alt+Shift+Down"
+      },
+      "description": "Délai −5 s (synchro flux)"
+    }
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}
