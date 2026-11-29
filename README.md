@@ -2,6 +2,8 @@
 
 Chrome (and Arc) extension that overlays the **live top 20** of UCI Cyclo-cross World Cup races on top of HBO Max or any streaming site, as an F1-style timing tower: current lap, gap to leader or interval, position-change arrows, fastest lap (FL), and race groups.
 
+![CX Live Tower over a video stream: Men Elite, Tábor World Cup, lap 6/8](docs/screenshot.png)
+
 Data comes from the official **Chronorace** live timing, the same feed embedded on the UCI website (`prod.chronorace.be`), polled every 3 seconds.
 
 ## Installation
@@ -30,6 +32,8 @@ The extension only gets access to HBO Max and to the sites you enable yourself.
 - **Auto** mode: today's event and the race currently in progress (re-checked every 45 s, so it should switch from one race to the next, though that switch hasn't been observed in real conditions yet).
 - In the popup, you can force an event from the season calendar or a specific race (Elite, U23, Juniors), choose gap to leader or interval, and set the number of rows, side, vertical position and size.
 - **Stream-delay sync**: video streams run behind live timing. Increase the delay (for example 30–45 s) until the tower's position changes line up with what you see on screen. The tower then replays the data with that delay, so it never spoils what's about to happen.
+
+<img src="docs/popup.png" width="320" alt="Settings popup">
 
 ### Keyboard shortcuts
 
