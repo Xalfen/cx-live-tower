@@ -94,7 +94,7 @@
         if (picked !== race) race = picked;
       }
       if (!race) {
-        noRaceMsg = S.context === 'auto' ? 'Aucune course aujourd’hui' : 'Aucune course trouvée';
+        noRaceMsg = S.context === 'auto' ? 'No race today' : 'No race found';
         lastOk = Date.now(); lastErr = '';
         return;
       }
@@ -160,7 +160,7 @@
 
     if (noRaceMsg) { tower.render({ ...base, raceKey: 'none', status: 'none', rows: [], message: noRaceMsg }); return; }
     if (!buf.length) {
-      tower.render({ ...base, status: 'none', rows: [], message: lastErr ? 'Connexion au live timing…' : 'Chargement…' });
+      tower.render({ ...base, status: 'none', rows: [], message: lastErr ? 'Connecting to live timing…' : 'Loading…' });
       return;
     }
     const target = now - S.delay * 1000;
@@ -169,10 +169,10 @@
     if (!snap) {
       // not enough history yet for the requested delay: show nothing rather than spoil
       const left = Math.ceil((buf[0].t - target) / 1000);
-      tower.render({ ...base, status: 'buffering', bufferLeft: left, rows: [], message: 'Synchronisation avec le flux…' });
+      tower.render({ ...base, status: 'buffering', bufferLeft: left, rows: [], message: 'Syncing with the stream…' });
       return;
     }
-    tower.render({ ...base, ...snap, message: snap.status === 'upcoming' && !snap.rows.length ? 'Départ à venir' : '' });
+    tower.render({ ...base, ...snap, message: snap.status === 'upcoming' && !snap.rows.length ? 'Waiting for the start' : '' });
   }
 
   // ---------- fullscreen / SPA re-mounts ----------
@@ -189,8 +189,8 @@
     S = self.CX_merge(next);
     tower.setLayout({ side: S.side, top: S.top, scale: S.scale });
     if (prev) {
-      if (prev.delay !== S.delay) tower.toast(S.delay ? `Délai ${S.delay} s` : 'Délai 0 s — direct');
-      if (prev.gapMode !== S.gapMode) tower.toast(S.gapMode === 'interval' ? 'Intervalle' : 'Écart au leader');
+      if (prev.delay !== S.delay) tower.toast(S.delay ? `Delay ${S.delay} s` : 'Delay 0 s — live');
+      if (prev.gapMode !== S.gapMode) tower.toast(S.gapMode === 'interval' ? 'Interval' : 'Gap to leader');
       if (prev.context !== S.context || prev.race !== S.race) { lastPick = 0; if (prev.context !== S.context) ctx = null; }
       if (!prev.enabled && S.enabled) tick();
     }

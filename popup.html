@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>CX Live Tower</title>
@@ -51,44 +51,44 @@
 <body>
 <header>
   <h1>CX LIVE TOWER</h1>
-  <label class="switch"><input type="checkbox" id="enabled"> <span>Affichée</span></label>
+  <label class="switch"><input type="checkbox" id="enabled"> <span>Visible</span></label>
 </header>
 <main>
   <div class="diag" id="diag"></div>
   <div class="site">
-    <div class="sitehead"><span class="lbl">Ce site</span> <span id="siteHost" class="host"></span></div>
+    <div class="sitehead"><span class="lbl">This site</span> <span id="siteHost" class="host"></span></div>
     <button id="siteBtn" class="sitebtn"></button>
     <div id="siteList" class="sitelist"></div>
   </div>
   <div class="field">
-    <label for="context">Épreuve</label>
+    <label for="context">Event</label>
     <select id="context"></select>
   </div>
   <div class="field">
-    <label for="race">Course</label>
+    <label for="race">Race</label>
     <select id="race"></select>
     <div class="status" id="raceStatus"></div>
   </div>
   <div class="field">
-    <span class="lbl">Écart affiché</span>
+    <span class="lbl">Gap shown</span>
     <div class="seg" data-key="gapMode">
-      <button data-v="leader">Au leader</button>
-      <button data-v="interval">Intervalle</button>
+      <button data-v="leader">To leader</button>
+      <button data-v="interval">Interval</button>
     </div>
   </div>
   <div class="field">
-    <span class="lbl">Délai de synchro avec le flux</span>
+    <span class="lbl">Stream delay sync</span>
     <div class="delay">
       <button id="dMinus">−5</button>
       <input type="range" id="delay" min="0" max="300" step="1">
       <button id="dPlus">+5</button>
       <output id="delayOut">0 s</output>
     </div>
-    <div class="hint">Le flux HBO a souvent 20–60 s de retard sur le chrono : augmentez le délai jusqu’à ce que les passages de la tour collent à l’image.</div>
+    <div class="hint">Video streams often run 20–60 s behind live timing: increase the delay until the tower’s position changes match what you see on screen.</div>
   </div>
   <div class="row2">
     <div class="field">
-      <label for="rows">Lignes</label>
+      <label for="rows">Rows</label>
       <select id="rows">
         <option value="10">Top 10</option>
         <option value="15">Top 15</option>
@@ -98,33 +98,33 @@
       </select>
     </div>
     <div class="field">
-      <span class="lbl">Côté</span>
+      <span class="lbl">Side</span>
       <div class="seg" data-key="side">
-        <button data-v="left">Gauche</button>
-        <button data-v="right">Droite</button>
+        <button data-v="left">Left</button>
+        <button data-v="right">Right</button>
       </div>
     </div>
   </div>
   <div class="row2">
     <div class="field">
-      <label for="top">Hauteur</label>
+      <label for="top">Vertical position</label>
       <input type="range" id="top" min="0" max="500" step="5">
     </div>
     <div class="field">
-      <label for="scale">Taille</label>
+      <label for="scale">Size</label>
       <input type="range" id="scale" min="0.6" max="1.6" step="0.05">
     </div>
   </div>
   <div class="field">
-    <label class="switch"><input type="checkbox" id="onlyWithVideo"> <span>Seulement quand une vidéo est à l’écran</span></label>
+    <label class="switch"><input type="checkbox" id="onlyWithVideo"> <span>Only when a video is playing</span></label>
   </div>
   <div class="field">
-    <label class="switch"><input type="checkbox" id="groupBreaks"> <span>Séparer les groupes de course</span></label>
+    <label class="switch"><input type="checkbox" id="groupBreaks"> <span>Separate race groups</span></label>
   </div>
   <div class="keys">
-    <b>⌥⇧T</b> afficher/masquer · <b>⌥⇧G</b> leader/intervalle · <b>⌥⇧↑ / ↓</b> délai ±5 s
-    <br>HBO Max est intégré ; tout autre site s’active avec le bouton en haut.
-    <br>Données : live timing Chronorace (UCI CX World Cup)
+    <b>⌥⇧T</b> show/hide · <b>⌥⇧G</b> leader/interval · <b>⌥⇧↑ / ↓</b> delay ±5 s
+    <br>HBO Max is built in; enable any other site with the button at the top.
+    <br>Data: Chronorace live timing (UCI CX World Cup)
   </div>
 </main>
 <script src="defaults.js"></script>

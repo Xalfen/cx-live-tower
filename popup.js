@@ -44,7 +44,7 @@ async function fillCalendar() {
   const sel = $('context');
   sel.textContent = '';
   const today = todayContext();
-  sel.append(opt('auto', `Auto — aujourd’hui (${today.slice(6, 8)}/${today.slice(4, 6)})`));
+  sel.append(opt('auto', `Auto — today (${today.slice(6, 8)}/${today.slice(4, 6)})`));
   try {
     const r = await chrome.runtime.sendMessage({ type: 'calendar' });
     if (r && r.ok) {
@@ -59,9 +59,9 @@ async function fillRaces() {
   const sel = $('race');
   const status = $('raceStatus');
   sel.textContent = '';
-  sel.append(opt('auto', 'Auto — course en cours'));
+  sel.append(opt('auto', 'Auto — race in progress'));
   const ctx = S.context === 'auto' ? todayContext() : S.context;
-  status.textContent = 'Chargement…';
+  status.textContent = 'Loading…';
   try {
     const [list, cms] = await Promise.all([
       api(`results/xco/${ctx}/race-list`).catch(() => null),
@@ -77,17 +77,17 @@ async function fillRaces() {
       if (!ov && !names[c]) return; // categories with no timing data
       let tag = '';
       if (ov) {
-        if (/progress|running/i.test(ov.Status || '')) { tag = ' — EN COURS'; liveName = names[c] || NAMES[c] || c; }
-        else if (/finish/i.test(ov.Status || '')) tag = ' — terminée';
-      } else tag = ' — à venir';
+        if (/progress|running/i.test(ov.Status || '')) { tag = ' — LIVE'; liveName = names[c] || NAMES[c] || c; }
+        else if (/finish/i.test(ov.Status || '')) tag = ' — finished';
+      } else tag = ' — upcoming';
       sel.append(opt(c, `${names[c] || NAMES[c] || c}${tag}`));
     });
     if (S.race !== 'auto' && ![...sel.options].some(o => o.value === S.race)) sel.append(opt(S.race, S.race));
-    if (!codes.length) status.textContent = 'Aucune course pour cette date.';
-    else if (liveName) { status.textContent = ''; const s = document.createElement('span'); s.className = 'live'; s.textContent = `● En direct : ${liveName}`; status.append(s); }
+    if (!codes.length) status.textContent = 'No races on this date.';
+    else if (liveName) { status.textContent = ''; const s = document.createElement('span'); s.className = 'live'; s.textContent = `● Live now: ${liveName}`; status.append(s); }
     else status.textContent = cms && cms.DisplayName ? cms.DisplayName : '';
   } catch (e) {
-    status.textContent = 'Live timing injoignable.';
+    status.textContent = 'Live timing unreachable.';
   }
   sel.value = S.race;
 }
@@ -123,13 +123,13 @@ async function diagnose() {
   let r = null;
   try { r = await chrome.tabs.sendMessage(tab.id, { type: 'ping' }); } catch (e) { r = null; }
   if (!r) {
-    set('', 'Tour inactive sur cet onglet : activez ce site ci-dessous (ou rechargez la page).');
+    set('', 'Tower not running on this tab: enable this site below (or reload the page).');
     return;
   }
-  if (!r.enabled) return set('warn', 'Tour masquée : cochez « Affichée » (ou ⌥⇧T).');
-  if (r.onlyWithVideo && !r.video) return set('warn', 'Tour masquée : aucune vidéo détectée. Décochez « Seulement quand une vidéo… ».');
-  if (r.lastErr && !r.lastOk) return set('warn', 'Tour affichée, mais live timing injoignable : ' + r.lastErr);
-  set('ok', r.race ? `✓ Tour active sur cet onglet — ${r.race} (${r.ctx})` : '✓ Tour active sur cet onglet');
+  if (!r.enabled) return set('warn', 'Tower hidden: tick “Visible” (or press ⌥⇧T).');
+  if (r.onlyWithVideo && !r.video) return set('warn', 'Tower hidden: no video detected. Untick “Only when a video is playing”.');
+  if (r.lastErr && !r.lastOk) return set('warn', 'Tower visible, but live timing unreachable: ' + r.lastErr);
+  set('ok', r.race ? `✓ Tower running on this tab — ${r.race} (${r.ctx})` : '✓ Tower running on this tab');
 }
 
 // ---------- per-site activation ----------
@@ -149,18 +149,18 @@ async function paintSite() {
   btn.hidden = false; btn.disabled = false; btn.onclick = null; btn.className = 'sitebtn';
   if (!url || !/^https?:$/.test(url.protocol)) {
     hostEl.textContent = '—';
-    btn.textContent = 'Page non compatible'; btn.disabled = true;
+    btn.textContent = 'Page not supported'; btn.disabled = true;
   } else if (BUILTIN_RE.test(url.hostname)) {
     hostEl.textContent = url.hostname.replace(/^www\./, '');
-    btn.textContent = '✓ HBO Max : intégré'; btn.disabled = true;
+    btn.textContent = '✓ HBO Max: built in'; btn.disabled = true;
   } else {
     const pattern = `${url.origin}/*`;
     hostEl.textContent = url.hostname.replace(/^www\./, '');
     if (extra.includes(pattern)) {
-      btn.textContent = 'Désactiver sur ce site'; btn.className = 'sitebtn off';
+      btn.textContent = 'Disable on this site'; btn.className = 'sitebtn off';
       btn.onclick = async () => { await chrome.permissions.remove({ origins: [pattern] }); paintSite(); };
     } else {
-      btn.textContent = 'Activer sur ce site';
+      btn.textContent = 'Enable on this site';
       btn.onclick = async () => {
         // permission prompt; the service worker registers + injects on permissions.onAdded
         const ok = await chrome.permissions.request({ origins: [pattern] }).catch(() => false);
@@ -172,7 +172,7 @@ async function paintSite() {
   extra.forEach(o => {
     const chip = document.createElement('span'); chip.className = 'chip';
     chip.append(document.createTextNode(prettyHost(o)));
-    const x = document.createElement('button'); x.textContent = '✕'; x.title = 'Retirer ce site';
+    const x = document.createElement('button'); x.textContent = '✕'; x.title = 'Remove this site';
     x.onclick = async () => { await chrome.permissions.remove({ origins: [o] }); paintSite(); };
     chip.append(x); list.append(chip);
   });

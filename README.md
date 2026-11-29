@@ -4,8 +4,6 @@ Chrome (and Arc) extension that overlays the **live top 20** of UCI Cyclo-cross 
 
 Data comes from the official **Chronorace** live timing, the same feed embedded on the UCI website (`prod.chronorace.be`), polled every 3 seconds.
 
-> The popup UI is in French. Button and setting names below are quoted as they appear, with a translation.
-
 ## Installation
 
 1. Open `chrome://extensions` (or `arc://extensions` in Arc)
@@ -19,9 +17,9 @@ After updating the files, click ⟳ on the extension's card in `chrome://extensi
 ## Other sites than HBO Max
 
 HBO Max works out of the box. For any other site (Sporza, VRT MAX, Eurosport, YouTube, NPO Start, france.tv…):
-open the site → click the extension icon → **Activer sur ce site** ("Enable on this site") → accept the permission prompt.
+open the site → click the extension icon → **Enable on this site** → accept the permission prompt.
 The tower shows up right away, then automatically on later visits.
-**Désactiver sur ce site** ("Disable on this site"), or ✕ on the site's chip, revokes the permission.
+**Disable on this site**, or ✕ on the site's chip, revokes the permission.
 
 The extension only gets access to HBO Max and to the sites you enable yourself.
 
