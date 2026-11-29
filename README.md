@@ -1,48 +1,52 @@
 # CX Live Tower
 
-Extension Chrome (et Arc) qui affiche, par-dessus HBO Max ou n'importe quel site de streaming, le **classement live (top 20)** des manches de Coupe du monde UCI de cyclo-cross, avec une tour façon F1 : tour en cours, écart au leader ou intervalle, flèches de dépassement, meilleur tour (FL), séparation des groupes.
+Chrome (and Arc) extension that overlays the **live top 20** of UCI Cyclo-cross World Cup races on top of HBO Max or any streaming site, as an F1-style timing tower: current lap, gap to leader or interval, position-change arrows, fastest lap (FL), and race groups.
 
-Données : le live timing officiel **Chronorace**, celui intégré sur la page UCI (`prod.chronorace.be`), interrogé toutes les 3 s.
+Data comes from the official **Chronorace** live timing, the same feed embedded on the UCI website (`prod.chronorace.be`), polled every 3 seconds.
+
+> The popup UI is in French. Button and setting names below are quoted as they appear, with a translation.
 
 ## Installation
 
-1. Ouvrir `chrome://extensions`
-2. Activer **Mode développeur** (en haut à droite)
-3. **Charger l'extension non empaquetée** → choisir ce dossier (`cx-live-tower`)
-4. Épingler l'icône dans la barre d'outils (pièce de puzzle → épingle)
-5. Les onglets HBO Max déjà ouverts sont pris en charge automatiquement (sinon : recharger la page)
+1. Open `chrome://extensions` (or `arc://extensions` in Arc)
+2. Turn on **Developer mode** (top right)
+3. Click **Load unpacked** and select this folder (`cx-live-tower`)
+4. Pin the icon to the toolbar (puzzle piece → pin)
+5. HBO Max tabs that were already open are picked up automatically (otherwise, reload the page)
 
-Après une mise à jour des fichiers : bouton ⟳ sur la carte de l'extension (`chrome://extensions` ou `arc://extensions`).
+After updating the files, click ⟳ on the extension's card in `chrome://extensions` / `arc://extensions`.
 
-## Sur d'autres sites que HBO Max
+## Other sites than HBO Max
 
-HBO Max est intégré. Pour un autre site (Sporza, VRT MAX, Eurosport, YouTube, NPO Start, france.tv…) :
-ouvrir le site → icône de l'extension → **Activer sur ce site** → accepter l'autorisation.
-La tour y apparaît tout de suite, puis automatiquement aux visites suivantes.
-« Désactiver sur ce site » (ou ✕ sur la pastille) retire l'autorisation.
+HBO Max works out of the box. For any other site (Sporza, VRT MAX, Eurosport, YouTube, NPO Start, france.tv…):
+open the site → click the extension icon → **Activer sur ce site** ("Enable on this site") → accept the permission prompt.
+The tower shows up right away, then automatically on later visits.
+**Désactiver sur ce site** ("Disable on this site"), or ✕ on the site's chip, revokes the permission.
 
-## Utilisation
+The extension only gets access to HBO Max and to the sites you enable yourself.
 
-- La tour suit le lecteur en plein écran. Option : ne l'afficher que quand une vidéo est détectée.
-- Le bandeau en haut du popup indique si la tour tourne bien sur l'onglet courant.
-- **Auto** : épreuve du jour + course en cours (réévaluée toutes les 45 s, donc elle devrait passer d'une course à la suivante, mais ce passage n'a pas encore été observé en conditions réelles).
-- Popup : forcer une épreuve du calendrier ou une course (Élite, U23, Juniors), choisir écart au leader ou intervalle, nombre de lignes, côté, hauteur et taille.
-- **Délai de synchro** : le flux HBO est en retard sur le chrono. Augmenter le délai (par exemple 30–45 s) jusqu'à ce que les passages de la tour collent à l'image : la tour rejoue alors les données avec ce retard, sans rien dévoiler à l'avance.
+## Usage
 
-### Raccourcis
+- The tower follows the player into fullscreen. Optionally, it can be shown only when a video is detected on the page.
+- The banner at the top of the popup tells you whether the tower is running on the current tab.
+- **Auto** mode: today's event and the race currently in progress (re-checked every 45 s, so it should switch from one race to the next, though that switch hasn't been observed in real conditions yet).
+- In the popup, you can force an event from the season calendar or a specific race (Elite, U23, Juniors), choose gap to leader or interval, and set the number of rows, side, vertical position and size.
+- **Stream-delay sync**: video streams run behind live timing. Increase the delay (for example 30–45 s) until the tower's position changes line up with what you see on screen. The tower then replays the data with that delay, so it never spoils what's about to happen.
 
-| Raccourci | Action |
+### Keyboard shortcuts
+
+| Shortcut | Action |
 |---|---|
-| ⌥⇧T | Afficher / masquer la tour |
-| ⌥⇧G | Écart au leader ↔ intervalle |
-| ⌥⇧↑ / ⌥⇧↓ | Délai +5 s / −5 s |
+| ⌥⇧T (Alt+Shift+T) | Show / hide the tower |
+| ⌥⇧G (Alt+Shift+G) | Gap to leader ↔ interval |
+| ⌥⇧↑ / ⌥⇧↓ (Alt+Shift+Up / Down) | Delay +5 s / −5 s |
 
-Pour les modifier : `chrome://extensions/shortcuts`.
+To change them: `chrome://extensions/shortcuts`.
 
-## Fichiers
+## Files
 
-- `manifest.json` : extension MV3
-- `background.js` : appels au live timing et au calendrier, raccourcis clavier
-- `content.js` : interrogation toutes les 3 s, tampon pour le délai, montage en plein écran
-- `tower.js` : rendu de la tour (Shadow DOM, sans ressource distante)
-- `popup.html` / `popup.js` : réglages
+- `manifest.json`: MV3 extension manifest
+- `background.js`: live timing and calendar requests, per-site activation, keyboard shortcuts
+- `content.js`: polling every 3 s, delay buffer, fullscreen handling
+- `tower.js`: tower rendering (Shadow DOM, no remote assets)
+- `popup.html` / `popup.js`: settings
